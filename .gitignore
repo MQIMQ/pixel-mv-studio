@@ -1,0 +1,40 @@
+# 依赖与虚拟环境
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# 用户自己生成的 MV 项目（引擎源码目录 pixel-mv-studio/ 除外）
+pixel-mv-*/
+!/pixel-mv-studio/
+
+# 自检与成片输出
+_smoke/
+_verify*/
+output/
+qa/
+
+# 自行放入的 FFmpeg
+**/tools/ffmpeg*
+
+# 音视频素材（可能有版权，不要提交）
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
+*.ogg
+
+# 密钥、压缩包、日志、系统文件
+.env
+.env.*
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

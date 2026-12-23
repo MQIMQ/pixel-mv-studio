@@ -1,0 +1,20 @@
+{
+  "name": "pixel-mv-studio",
+  "version": "1.2.0",
+  "description": "像素风 MV 制作 Skill：上传视频/音频 → 自动提取歌词 → 像素动画成片",
+  "private": true,
+  "type": "module",
+  "main": "engine/index.js",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "smoke": "node scripts/smoke_test.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "opencc-js": "1.0.5"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0"
+  }
+}
