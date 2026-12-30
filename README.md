@@ -4,12 +4,12 @@
 
 **零 AI 视频抽卡，让 AI 用代码把任意歌曲 / 视频变成高品质 Q 版像素风 MV 的开源 Agent Skill**
 
-[![Version](https://img.shields.io/badge/version-v1.2.0-ff5c94)](https://github.com/MQIMQ/pixel-mv-studio/releases/latest)
+[![Version](https://img.shields.io/badge/version-v1.2.1-ff5c94)](https://github.com/MQIMQ/pixel-mv-studio/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-ffd257)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18.17-3fb68b)](https://nodejs.org)
 [![Platform](https://img.shields.io/badge/platform-Win%20%C2%B7%20macOS%20%C2%B7%20Linux-6f7cff)](#开发者安装)
 
-[**⬇️ 下载一体包**](https://github.com/MQIMQ/pixel-mv-studio/releases/download/v1.2.0/pixel-mv-studio-v1.2.0.zip) · [新手 3 步上手](#新手-3-步上手) · [开发者安装](#开发者安装) · [现成提示词](PROMPTS.md)
+[**⬇️ 下载一体包**](https://github.com/MQIMQ/pixel-mv-studio/releases/download/v1.2.1/pixel-mv-studio-v1.2.1.zip) · [新手 3 步上手](#新手-3-步上手) · [开发者安装](#开发者安装) · [现成提示词](PROMPTS.md)
 
 <img src="docs/images/keyframe_board.png" alt="示例歌曲《晚风》的关键帧分镜板：海边、屋顶、雨夜、手机特写与封面预览" width="100%">
 
@@ -17,7 +17,7 @@
 
 给 AI 编程工具一段歌或一条视频，它会自己装环境、查歌词、读懂这首歌、设计分镜、逐帧画像素动画，最后交给你一条**带声音的 MP4** 和一张 **3:4 封面**。
 
-> **English:** An open-source Agent Skill that lets coding agents (Claude Code, Cursor, Codex, Trae…) turn a song or video clip into a chibi pixel-art music video. Every frame is drawn by code with Node.js + Skia and encoded by FFmpeg; no video-generation model is involved. Docs are in Chinese.
+> **English:** An open-source Agent Skill that lets coding agents (DeepSeek Harness + DeepSeek-V4.1-Flash, Claude Code, Codex, Gemini CLI…) turn a song or video clip into a chibi pixel-art music video. Every frame is drawn by code with Node.js + Skia and encoded by FFmpeg; no video-generation model is involved. Docs are in Chinese.
 
 ## 效果展示
 
@@ -47,9 +47,11 @@
 
 不用会画画，不用写代码。
 
-1. **下载**：到 [Releases](https://github.com/MQIMQ/pixel-mv-studio/releases/latest) 下载 `pixel-mv-studio-v1.2.0.zip`，**右键 → 全部解压**。
-2. **打开**：用 [Trae](https://www.trae.cn)、[Cursor](https://cursor.com)、[Claude Code](https://claude.com/claude-code) 或 Codex 打开解压出来的文件夹，把你的视频或 MP3 放进去。
-3. **发送**：选「Agent / 智能体」模式，改掉【】里的字，整段发给 AI：
+1. **下载**：到 [Releases](https://github.com/MQIMQ/pixel-mv-studio/releases/latest) 下载 `pixel-mv-studio-v1.2.1.zip`，**右键 → 全部解压**。
+2. **打开**：选一个 AI 编程工具打开解压出来的文件夹，把你的视频或 MP3 放进去：
+   - **国内推荐**：[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 接入 **DeepSeek-V4.1-Flash**（[API 平台](https://platform.deepseek.com)）——国内直连、原生识图自检、性价比高
+   - **国外推荐（御三家）**：[Claude Code](https://claude.com/claude-code) / [Codex](https://github.com/openai/codex) / [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+3. **发送**：在工具里进入该文件夹并新开对话，改掉【】里的字，整段发给 AI：
 
 ```text
 请完整阅读这个文件夹里 pixel-mv-studio/SKILL.md，按它的流程帮我做一条像素 MV。
@@ -81,10 +83,11 @@ node scripts/doctor.mjs                  # 显示「结果：PASS」即可使用
 
 | 工具 | 当前项目 | 所有项目 |
 |---|---|---|
+| DeepSeek Harness（国内推荐） | `.agents/skills/pixel-mv-studio/` | `~/.agents/skills/pixel-mv-studio/` |
 | Claude Code | `.claude/skills/pixel-mv-studio/` | `~/.claude/skills/pixel-mv-studio/` |
-| Cursor | `.cursor/skills/pixel-mv-studio/` | `~/.cursor/skills/pixel-mv-studio/` |
-| Codex 等 | `.agents/skills/pixel-mv-studio/` | 见该工具的 Skills 说明 |
-| Trae 及其它 | `.trae/skills/pixel-mv-studio/`，或放在任意位置 | — |
+| Codex | `.agents/skills/pixel-mv-studio/` | `~/.agents/skills/pixel-mv-studio/` |
+| Gemini CLI | `.gemini/skills/pixel-mv-studio/`（或 `.agents/skills/`） | `~/.gemini/skills/pixel-mv-studio/` |
+| 其它支持 `SKILL.md` 的工具 | 放到对应 `skills` 目录，或放在任意位置 | — |
 
 目录可能随工具版本变化。没识别到时，让 AI「先完整阅读 `pixel-mv-studio/SKILL.md`」即可。
 

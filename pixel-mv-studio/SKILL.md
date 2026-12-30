@@ -23,8 +23,8 @@ node "<SKILL>/scripts/doctor.mjs"
 |---|---|
 | 没有 Node（需 ≥18.17） | Windows `winget install OpenJS.NodeJS.LTS`；Mac `brew install node`；都不行就请用户到 nodejs.org 下载 LTS 版一路下一步。装完重开终端再继续 |
 | `@napi-rs/canvas` FAIL / `opencc-js` WARN | 在 `<SKILL>` 目录执行 `npm install --registry=https://registry.npmmirror.com`（不要加 `--omit=optional`；自带一份 FFmpeg） |
-| 没有 Python | Windows `winget install Python.Python.3.12`；Mac `brew install python`。用户自带 `.lrc/.srt` 时可跳过 |
-| 歌词识别 WARN | `python -m pip install -i https://mirrors.aliyun.com/pypi/simple faster-whisper` |
+| 没有 Python | Windows `winget install Python.Python.3.12`；Mac `brew install python@3.12`（优先 3.12，避免 3.13+ 缺预编译包触发源码编译）。已有歌词或先用公开歌词库时可跳过 |
+| 歌词识别 WARN | `python -m pip install -i https://mirrors.aliyun.com/pypi/simple --prefer-binary faster-whisper`（可选；若报错或卡住超过 2 分钟直接跳过，不要把新手卡死在装环境，先用公开歌词库或让用户贴歌词继续出片） |
 | 编码器 WARN | 只表示用 CPU 编码，不影响出片，直接继续。提示「FFmpeg 比显卡驱动新」时按它给的办法处理，或交付时提一句 |
 
 最后显示「结果：PASS」就直接进入 Step 0，不用汇报每一项。
@@ -187,7 +187,7 @@ pixelBoy({ preset, palette, hairStyle, outfit, expr, pose, dir, item, t })     /
 | 硬编失败 | 设 `MV_ENCODER=libx264` 强制 CPU |
 | 模型下载慢 | 默认已走 hf-mirror.com；可设 `HF_ENDPOINT` 换源，或改用 `--model base` |
 | 公开歌词接口连不上 | 会自动跳过，不影响出片；可稍后重跑，或让用户贴歌词用 `--text` |
-| macOS 提示 externally-managed-environment | 在 `<SKILL>` 里 `python3 -m venv .venv && .venv/bin/pip install faster-whisper`，脚本会自动使用 |
+| macOS 提示 externally-managed-environment | 在 `<SKILL>` 里 `python3 -m venv .venv && .venv/bin/pip install -i https://mirrors.aliyun.com/pypi/simple --prefer-binary faster-whisper`（优先用 `python3.12`），脚本会自动使用；报错或卡住超过 2 分钟直接跳过，先用公开歌词 / 手贴歌词出片 |
 | 报错「找不到引擎」（Skill 移动过） | 设 `PIXEL_MV_SKILL=<SKILL>`，或 `node "<SKILL>/scripts/new_project.mjs" --relink 项目目录` |
 | 报错「xx 不支持 'yy'，可选…」 | 参数写错，按提示的可选值改 |
 | 想验证安装 | `node "<SKILL>/scripts/smoke_test.mjs"`，全部 PASS 即正常 |

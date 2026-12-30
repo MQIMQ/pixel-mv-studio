@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { findFfmpeg } from './encoder.mjs';
 import { alignLyrics, parsePlainLyrics, decodeText } from './lyrics.mjs';
 
-export const USER_AGENT = 'pixel-mv-studio/1.2.0';
+export const USER_AGENT = 'pixel-mv-studio/1.2.1';
 export const GATE = { adopt: 0.7, maybe: 0.55, exact: 0.5, minTokens: 10, minTokensPer15s: 10, maxLineSec: 8 };
 const API = 'https://lrclib.net/api/search', TIMEOUT = 7000;
 

@@ -1,6 +1,6 @@
 {
   "name": "pixel-mv-studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "像素风 MV 制作 Skill：上传视频/音频 → 自动提取歌词 → 像素动画成片",
   "private": true,
   "type": "module",
